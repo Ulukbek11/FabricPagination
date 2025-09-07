@@ -15,7 +15,6 @@ func main() {
 	pkg.ConnectDB()
 	db := pkg.DB
 
-	// создаём ENUM в PostgreSQL
 	pkg.DB.Exec(`
 DO $$
 BEGIN
@@ -25,14 +24,13 @@ BEGIN
 END
 $$;
 `)
-	// миграции
+
 	db.AutoMigrate(&models.Fabric{}, &models.Customer{}, &models.Order{}, &models.OrderItem{})
 
-	// маршруты
-	http.HandleFunc("/orders", handlers.OrdersHandler)             // GET
-	http.HandleFunc("/orders/create", handlers.CreateOrderHandler) // POST
-	http.HandleFunc("/orders/update", handlers.UpdateOrderHandler) // PUT
-	http.HandleFunc("/orders/delete", handlers.DeleteOrderHandler) // DELETE
+	http.HandleFunc("/orders", handlers.OrdersHandler)
+	http.HandleFunc("/orders/create", handlers.CreateOrderHandler)
+	http.HandleFunc("/orders/update", handlers.UpdateOrderHandler)
+	http.HandleFunc("/orders/delete", handlers.DeleteOrderHandler)
 
 	http.HandleFunc("/customers", handlers.CustomerHandler)
 	http.HandleFunc("/customers/create", handlers.CreateCustomerHandler)
